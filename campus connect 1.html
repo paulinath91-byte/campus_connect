@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | Your Campus, One App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">CC</span><span>Campus<span class="brand-light">Connect</span></span></a>
+    <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#directory">Campus</a><a href="#about">About</a></nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO YOUR CAMPUS</p>
+        <h1>Your campus.<br><span>One connected place.</span></h1>
+        <p class="hero-text">Find what you need, stay organised and make the most of every campus day.</p>
+        <a class="primary-btn" href="#services">Explore services <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Campus illustration">
+        <div class="sun"></div><div class="building"><div class="roof"></div><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door"></div></div>
+        <div class="plant plant-one">🌿</div><div class="plant plant-two">🌳</div>
+        <div class="art-note">LEARN · CONNECT · GROW</div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading"><div><p class="eyebrow">CAMPUS AT YOUR FINGERTIPS</p><h2>What do you need today?</h2></div><p class="muted">Useful tools for everyday student life.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-icon lavender">⌕</div><h3>Lost & Found</h3><p>Post a lost item or check whether someone has found it.</p><a href="#lost">Explore <span>→</span></a></article>
+        <article class="service-card"><div class="service-icon peach">▦</div><h3>Attendance Tracker</h3><p>Keep track of classes attended and your attendance percentage.</p><a href="#attendance">Explore <span>→</span></a></article>
+        <article class="service-card"><div class="service-icon mint">◷</div><h3>Study Reminders</h3><p>Write down important tasks and keep your day on track.</p><a href="#reminders">Explore <span>→</span></a></article>
+        <article class="service-card"><div class="service-icon yellow">⌂</div><h3>Campus Directory</h3><p>Find helpful information about places around campus.</p><a href="#directory">Explore <span>→</span></a></article>
+      </div>
+    </section>
+
+    <section class="two-column section">
+      <article class="panel" id="lost">
+        <div class="panel-title"><div><p class="eyebrow">HELP EACH OTHER OUT</p><h2>Lost & Found</h2></div><span class="panel-emoji">🔎</span></div>
+        <p class="muted">Add an item notice for other students to see. Please avoid posting private contact details.</p>
+        <form id="lostForm" class="stack-form"><input id="itemName" required maxlength="60" placeholder="Item name (e.g. blue water bottle)"><select id="itemStatus"><option>Lost</option><option>Found</option></select><input id="itemPlace" required maxlength="60" placeholder="Where was it seen?"><button class="primary-btn" type="submit">Post item</button></form>
+        <div id="lostList" class="notice-list"><p class="empty">No notices yet. Add the first one!</p></div>
+      </article>
+
+      <article class="panel" id="attendance">
+        <div class="panel-title"><div><p class="eyebrow">STAY ON TRACK</p><h2>Attendance Tracker</h2></div><span class="panel-emoji">📚</span></div>
+        <p class="muted">Enter the number of classes you have attended and the total held.</p>
+        <form id="attendanceForm" class="stack-form">
+          <label>Classes attended<input id="attended" type="number" min="0" value="18" required></label>
+          <label>Total classes held<input id="held" type="number" min="1" value="20" required></label>
+          <button class="primary-btn" type="submit">Calculate attendance</button>
+        </form>
+        <div class="attendance-result"><strong id="percentage">90%</strong><span id="attendanceMessage">Great work! Keep it up.</span><div class="progress"><div id="attendanceBar"></div></div></div>
+      </article>
+    </section>
+
+    <section class="two-column section">
+      <article class="panel" id="reminders">
+        <div class="panel-title"><div><p class="eyebrow">A LITTLE PLAN GOES A LONG WAY</p><h2>Study reminders</h2></div><span class="panel-emoji">✏️</span></div>
+        <form id="reminderForm" class="inline-form"><input id="reminderInput" required maxlength="100" placeholder="Add an assignment or task"><button class="primary-btn" type="submit">Add</button></form>
+        <ul id="reminderList" class="task-list"></ul>
+      </article>
+      <article class="panel" id="directory">
+        <div class="panel-title"><div><p class="eyebrow">FIND YOUR WAY</p><h2>Campus directory</h2></div><span class="panel-emoji">📍</span></div>
+        <div class="directory-list">
+          <div><span class="place-icon">🏛️</span><span><b>Main Academic Building</b><small>Classrooms and department offices</small></span></div>
+          <div><span class="place-icon">📖</span><span><b>Library</b><small>Reading and study space</small></span></div>
+          <div><span class="place-icon">☕</span><span><b>Canteen</b><small>Refreshments and student meals</small></span></div>
+          <div><span class="place-icon">💻</span><span><b>Computer Lab</b><small>Practical sessions and computing</small></span></div>
+        </div>
+        <div class="canteen"><b>🍴 Canteen information</b><p>Check the notice board on campus for the latest opening hours and updates.</p></div>
+      </article>
+    </section>
+
+    <section class="closing" id="about"><p class="eyebrow">MADE FOR STUDENTS</p><h2>Make campus life a little easier.</h2><p>One place for the little things that make a big difference.</p></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">CC</span><span>Campus<span class="brand-light">Connect</span></span></a><p>Designed to bring campus life closer.</p><small>© <span id="year"></span> Campus Connect · Student project</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
